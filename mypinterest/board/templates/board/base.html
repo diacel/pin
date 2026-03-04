@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Пинтерест</title>
+    <style>
+        body { font-family: sans-serif; max-width: 800px; margin: 0 auto; padding: 20px; }
+        nav { margin-bottom: 20px; border-bottom: 1px solid #ccc; padding-bottom: 10px; }
+        nav a { margin-right: 15px; text-decoration: none; color: #333; font-weight: bold; }
+        .post { border: 1px solid #ddd; margin-bottom: 20px; padding: 10px; border-radius: 8px; }
+        .post img { max-width: 100%; border-radius: 8px; }
+        .error { color: red; background: #ffe6e6; padding: 10px; border-radius: 5px; }
+        form { display: flex; flex-direction: column; gap: 10px; max-width: 400px; }
+        input, textarea { padding: 10px; border: 1px solid #ccc; border-radius: 5px; }
+        button { padding: 10px; background: #e60023; color: white; border: none; border-radius: 20px; cursor: pointer; }
+        button:hover { background: #ad081b; }
+    </style>
+</head>
+<body>
+    <nav>
+        <a href="{% url 'home' %}">Главная</a>
+        <a href="{% url 'upload' %}">Загрузить фото</a>
+        {% if user.is_authenticated %}
+            <a href="{% url 'profile' %}">Личный кабинет ({{ user.username }})</a>
+            <a href="{% url 'logout' %}">Выйти</a>
+        {% else %}
+            <a href="{% url 'register' %}">Регистрация</a>
+        {% endif %}
+    </nav>
+
+    {% block content %}{% endblock %}
+</body>
+</html>

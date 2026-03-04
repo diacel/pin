@@ -1,0 +1,15 @@
+{% extends 'board/base.html' %}
+
+{% block content %}
+    <h1>Загрузить пин</h1>
+    
+    {% if error %}
+        <div class="error">{{ error }}</div>
+    {% endif %}
+
+    <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Опубликовать</button>
+    </form>
+{% endblock %}

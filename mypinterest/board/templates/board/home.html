@@ -1,0 +1,14 @@
+{% extends 'board/base.html' %}
+
+{% block content %}
+    <h1>Лента фотографий</h1>
+    {% for post in posts %}
+        <div class="post">
+            <img src="{{ post.image.url }}" alt="photo">
+            <p>{{ post.description }}</p>
+            <small>Автор: {{ post.user.username|default:"Аноним" }}</small>
+        </div>
+    {% empty %}
+        <p>Пока нет фото. Будь первым!</p>
+    {% endfor %}
+{% endblock %}
